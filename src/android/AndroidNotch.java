@@ -65,10 +65,17 @@ public class AndroidNotch extends CordovaPlugin {
 
         if ("getInsetsTop".equals(action)) {
             // cordova-android 15's CordovaActivity already offsets the WebView by the
-            // system bar top inset when AndroidEdgeToEdge=false, so returning the cutout
-            // inset here on top of that double-applies the spacing. Report 0 to let the
-            // core handle it alone.
-            callbackContext.sendPluginResult(new PluginResult(PluginResult.Status.OK, 0));
+            // system bar top inset when AndroidEdgeToEdge=false, so returning the real
+            // cutout inset here on top of that double-applies the spacing.
+            //
+            // We can't return exactly 0 either: consumers commonly treat px == 0 as
+            // "no cutout" and react by hiding the status bar (StatusBar.hide()), which
+            // then makes CordovaActivity's own top-inset margin collapse too (it only
+            // applies while the status bar is visible) and exposes the window's raw
+            // background instead of the app's status bar color. Report a negligible
+            // non-zero value so that "no extra padding needed" path is taken without
+            // tripping any px == 0 / falsy check downstream.
+            callbackContext.sendPluginResult(new PluginResult(PluginResult.Status.OK, 1));
             return true;
         }
         

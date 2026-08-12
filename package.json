@@ -1,7 +1,7 @@
 {
   "name": "cordova-plugin-android-notch",
-  "version": "1.0.4",
-  "description": "Cordova Android Notch Plugin (fork: getInsetsTop returns 0 to avoid double-compensating the status bar inset already applied by cordova-android 15's CordovaActivity)",
+  "version": "1.0.5",
+  "description": "Cordova Android Notch Plugin (fork: getInsetsTop returns a negligible non-zero inset to avoid double-compensating the status bar inset cordova-android 15's CordovaActivity already applies, without tripping consumers' px == 0 'hide status bar' checks)",
   "cordova": {
     "id": "cordova-plugin-android-notch",
     "platforms": [
