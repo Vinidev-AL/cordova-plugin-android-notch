@@ -1,0 +1,36 @@
+{
+  "name": "cordova-plugin-android-notch",
+  "version": "1.0.4",
+  "description": "Cordova Android Notch Plugin (fork: getInsetsTop returns 0 to avoid double-compensating the status bar inset already applied by cordova-android 15's CordovaActivity)",
+  "cordova": {
+    "id": "cordova-plugin-android-notch",
+    "platforms": [
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vinidev-AL/cordova-plugin-android-notch.git"
+  },
+  "keywords": [
+    "cordova",
+    "android",
+    "notch",
+    "ecosystem:cordova",
+    "cordova-android"
+  ],
+  "scripts": {},
+  "engines": {
+    "cordovaDependencies": {
+      "0.1.0": {
+        "cordova": ">=3.0.0"
+      },
+      "3.0.0": {
+        "cordova": ">100"
+      }
+    }
+  },
+  "author": "tobspr",
+  "license": "MIT",
+  "devDependencies": {}
+}
